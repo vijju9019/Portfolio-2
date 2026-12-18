@@ -427,7 +427,7 @@ export const portfolioData = {
       title: "Agentic AI Engineering: Skills for the Next Era of Jobs",
       issuer: "AlmaBetter · NSDC",
       category: "CERTIFICATE",
-      accentLabel: "CERT 01 / 02",
+      accentLabel: "CERT 01 / 03",
       image: "/assets/certificates/almabetter-agentic-ai.jpg",
       date: "17/11/2026",
       credentialId: "ABAI-2611-0044",
@@ -442,7 +442,7 @@ export const portfolioData = {
       title: "Data Science Essentials with Python",
       issuer: "Cisco Networking Academy",
       category: "CERTIFICATION",
-      accentLabel: "CERT 02 / 02",
+      accentLabel: "CERT 02 / 03",
       image: "/assets/certificates/cisco-data-science-python.jpg",
       date: "04 Nov 2025",
       signatoryName: "Lynn Bloomer",
@@ -450,6 +450,20 @@ export const portfolioData = {
       description:
         "Awarded to Vijay Purandare for successfully completing Data Science Essentials with Python offered by Networking Academy through the Cisco Networking Academy program.",
       covers: ["Data Science", "Python", "Cisco Networking Academy"],
+    },
+    {
+      id: "aws-ml-ai-real",
+      title: "Fundamentals of Machine Learning and Artificial Intelligence",
+      issuer: "AWS Training & Certification",
+      category: "CERTIFICATION",
+      accentLabel: "CERT 03 / 03",
+      image: "/assets/certificates/aws-ml-ai.jpg",
+      date: "December 01, 2025",
+      signatoryName: "Michelle Vaz",
+      signatoryTitle: "Director, AWS Training & Certification",
+      description:
+        "Completion Certificate awarded to Vijay Purandare by AWS Training & Certification for completing Fundamentals of Machine Learning and Artificial Intelligence.",
+      covers: ["Machine Learning", "Artificial Intelligence", "AWS"],
     },
   ] as CertificateEntry[],
 
