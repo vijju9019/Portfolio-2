@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600">
+  <defs>
+    <radialGradient id="g1" cx="72%" cy="28%" r="60%">
+      <stop offset="0%" stop-color="#8B0D1A" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#0B0B0B" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#8B0D1A"/>
+      <stop offset="100%" stop-color="#E03A4E"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="600" fill="#0B0B0B"/>
+  <rect width="960" height="600" fill="url(#g1)"/>
+  <!-- Browser chrome -->
+  <rect x="34" y="34" width="892" height="532" rx="18" fill="#121212" stroke="#F5F2ED" stroke-opacity="0.14" stroke-width="1.5"/>
+  <rect x="34" y="34" width="892" height="46" rx="18" fill="#181818"/>
+  <rect x="34" y="62" width="892" height="18" fill="#181818"/>
+  <circle cx="62" cy="57" r="6" fill="#E03A4E"/>
+  <circle cx="82" cy="57" r="6" fill="#F5F2ED" fill-opacity="0.25"/>
+  <circle cx="102" cy="57" r="6" fill="#F5F2ED" fill-opacity="0.25"/>
+  <text x="480" y="62" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" fill="#F5F2ED" fill-opacity="0.65">CLOUDBASE IDE — CONTAINER-ISOLATED WORKSPACE</text>
+  <!-- Sidebar -->
+  <rect x="35" y="81" width="185" height="484" fill="#0E0E0E"/>
+  <text x="58" y="114" font-family="ui-monospace, monospace" font-size="11" fill="#E03A4E" font-weight="700">EXPLORER</text>
+  <text x="58" y="144" font-family="ui-monospace, monospace" font-size="12" fill="#F5F2ED" fill-opacity="0.8">▾ workspace/</text>
+  <text x="74" y="170" font-family="ui-monospace, monospace" font-size="12" fill="#F5F2ED" fill-opacity="0.65">main.py</text>
+  <text x="74" y="196" font-family="ui-monospace, monospace" font-size="12" fill="#E03A4E">guardian.ts</text>
+  <text x="74" y="222" font-family="ui-monospace, monospace" font-size="12" fill="#F5F2ED" fill-opacity="0.65">Dockerfile</text>
+  <text x="74" y="248" font-family="ui-monospace, monospace" font-size="12" fill="#F5F2ED" fill-opacity="0.65">ollama.service.ts</text>
+  <text x="74" y="274" font-family="ui-monospace, monospace" font-size="12" fill="#F5F2ED" fill-opacity="0.65">sqlite-wal.db</text>
+  <rect x="54" y="472" width="146" height="68" rx="10" fill="#180D0F" stroke="#8B0D1A" stroke-opacity="0.7"/>
+  <text x="68" y="497" font-family="ui-monospace, monospace" font-size="10" fill="#E03A4E" font-weight="700">STORAGE GUARDIAN</text>
+  <text x="68" y="516" font-family="ui-monospace, monospace" font-size="10" fill="#F5F2ED" fill-opacity="0.75">✓ Zip-Slip Blocked</text>
+  <text x="68" y="531" font-family="ui-monospace, monospace" font-size="10" fill="#F5F2ED" fill-opacity="0.75">✓ Symlink Safe</text>
+  <!-- Editor -->
+  <rect x="220" y="81" width="445" height="295" fill="#101010" stroke="#F5F2ED" stroke-opacity="0.06"/>
+  <rect x="220" y="81" width="145" height="32" fill="#191919"/>
+  <rect x="220" y="81" width="145" height="2" fill="url(#bar)"/>
+  <text x="238" y="102" font-family="ui-monospace, monospace" font-size="12" fill="#F5F2ED">guardian.ts</text>
+  <text x="242" y="142" font-family="ui-monospace, monospace" font-size="12" fill="#8B0D1A">export function</text>
+  <text x="358" y="142" font-family="ui-monospace, monospace" font-size="12" fill="#F5F2ED">validatePath(p) {</text>
+  <text x="260" y="168" font-family="ui-monospace, monospace" font-size="12" fill="#F5F2ED" fill-opacity="0.7">const resolved = path.resolve(root, p);</text>
+  <text x="260" y="194" font-family="ui-monospace, monospace" font-size="12" fill="#E03A4E">if (!resolved.startsWith(root)) throw;</text>
+  <text x="260" y="220" font-family="ui-monospace, monospace" font-size="12" fill="#F5F2ED" fill-opacity="0.7">assertNoSymlinkEscape(resolved);</text>
+  <text x="260" y="246" font-family="ui-monospace, monospace" font-size="12" fill="#F5F2ED" fill-opacity="0.7">return fs.realpathSync(resolved);</text>
+  <text x="242" y="272" font-family="ui-monospace, monospace" font-size="12" fill="#F5F2ED">}</text>
+  <!-- Diff review badge -->
+  <rect x="242" y="302" width="398" height="52" rx="8" fill="#190C0E" stroke="#8B0D1A" stroke-opacity="0.5"/>
+  <text x="258" y="324" font-family="ui-monospace, monospace" font-size="10" fill="#E03A4E" font-weight="700">QWEN2.5-CODER · OLLAMA DIFF REVIEW</text>
+  <text x="258" y="342" font-family="ui-monospace, monospace" font-size="11" fill="#F5F2ED" fill-opacity="0.8">+ Added atomic Zip-Slip boundary verification</text>
+  <!-- Right panel: Container metrics -->
+  <rect x="665" y="81" width="260" height="484" fill="#0F0F0F" stroke="#F5F2ED" stroke-opacity="0.06"/>
+  <text x="688" y="114" font-family="ui-monospace, monospace" font-size="11" fill="#E03A4E" font-weight="700">DOCKER RUNTIMES</text>
+  <rect x="688" y="132" width="214" height="40" rx="8" fill="#161616" stroke="#F5F2ED" stroke-opacity="0.1"/>
+  <text x="704" y="156" font-family="ui-monospace, monospace" font-size="11" fill="#F5F2ED">Python · Node · Java</text>
+  <rect x="688" y="182" width="214" height="40" rx="8" fill="#161616" stroke="#F5F2ED" stroke-opacity="0.1"/>
+  <text x="704" y="206" font-family="ui-monospace, monospace" font-size="11" fill="#F5F2ED">C++ · Go · React</text>
+  <rect x="688" y="242" width="214" height="92" rx="10" fill="#151515" stroke="#8B0D1A" stroke-opacity="0.4"/>
+  <text x="704" y="266" font-family="ui-monospace, monospace" font-size="10" fill="#E03A4E">CPU &amp; MEMORY CAP</text>
+  <rect x="704" y="282" width="182" height="8" rx="4" fill="#2A2A2A"/>
+  <rect x="704" y="282" width="118" height="8" rx="4" fill="url(#bar)"/>
+  <rect x="704" y="304" width="182" height="8" rx="4" fill="#2A2A2A"/>
+  <rect x="704" y="304" width="84" height="8" rx="4" fill="#F5F2ED" fill-opacity="0.8"/>
+  <!-- Bottom terminal -->
+  <rect x="220" y="376" width="445" height="189" fill="#0B0B0B" stroke="#F5F2ED" stroke-opacity="0.08"/>
+  <text x="242" y="404" font-family="ui-monospace, monospace" font-size="11" fill="#E03A4E" font-weight="700">TERMINAL · XTERM.JS / WEBSOCKETS</text>
+  <text x="242" y="434" font-family="ui-monospace, monospace" font-size="12" fill="#F5F2ED">$ docker run --memory=512m --cpus=1 sandbox</text>
+  <text x="242" y="460" font-family="ui-monospace, monospace" font-size="12" fill="#F5F2ED" fill-opacity="0.65">[Socket.IO] Live web preview attached :5173</text>
+  <text x="242" y="486" font-family="ui-monospace, monospace" font-size="12" fill="#F5F2ED" fill-opacity="0.65">[SQLite WAL] Audit log persisted</text>
+  <text x="242" y="514" font-family="ui-monospace, monospace" font-size="12" fill="#E03A4E">▸ Ready for isolated execution</text>
+</svg>

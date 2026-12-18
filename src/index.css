@@ -1,0 +1,187 @@
+@import "tailwindcss";
+
+:root {
+  --black: #0b0b0b;
+  --black-card: #121212;
+  --black-card-hover: #171717;
+  --black-surface: #1c1c1c;
+  --crimson: #8b0d1a;
+  --crimson-hover: #a8111f;
+  --crimson-glow: #8b0d1a38;
+  --crimson-subtle: #8b0d1a1f;
+  --crimson-border: #8b0d1a59;
+  --off-white: #f5f2ed;
+  --off-white-60: #f5f2ed99;
+  --off-white-40: #f5f2ed66;
+  --off-white-10: #f5f2ed1a;
+  --off-white-5: #f5f2ed0d;
+  --nav-h: 88px;
+}
+
+html {
+  scroll-snap-type: y proximity;
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+@media (min-width: 1024px) {
+  html {
+    scroll-snap-type: y mandatory;
+    scroll-padding-top: var(--nav-h);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  [data-reveal],
+  [data-reveal-card],
+  [data-reveal-line] {
+    opacity: 1 !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+[data-slide] [data-reveal] {
+  opacity: 0 !important;
+  transition:
+    opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  transition-delay: min(var(--i, 0) * 90ms, 1.2s) !important;
+  transform: translateY(28px) scale(0.98) !important;
+}
+
+[data-slide] [data-reveal-line] {
+  transform-origin: 0 !important;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.28s !important;
+  transform: scaleX(0) !important;
+}
+
+@media (min-width: 1024px) {
+  [data-slide] [data-reveal] {
+    transition-delay: min(var(--i, 0) * 0.14s, 1.2s) !important;
+  }
+}
+
+[data-slide][data-active="true"] [data-reveal] {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+[data-slide][data-active="true"] [data-reveal-line] {
+  transform: scaleX(1) !important;
+}
+
+.slide-section {
+  scroll-snap-align: start;
+  min-height: 100dvh;
+}
+
+@media (min-width: 1024px) {
+  .slide-section {
+    min-height: calc(100dvh - var(--nav-h));
+    scroll-snap-stop: always;
+    flex-direction: column;
+    justify-content: center;
+    display: flex;
+    overflow-x: clip;
+    overflow-y: visible;
+  }
+}
+
+body {
+  background-color: var(--black);
+  color: var(--off-white);
+  font-family: "Outfit", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  letter-spacing: -0.02em;
+  font-family: "Big Shoulders Display", sans-serif;
+}
+
+.font-script {
+  font-family: "Pinyon Script", cursive;
+}
+
+.grain-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 220ms ease-out both;
+}
+
+@keyframes certBookFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes certGoldPulse {
+  0%, 100% {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.18),
+      0 40px 80px rgba(0, 0, 0, 0.7),
+      0 30px 120px rgba(139, 13, 26, 0.45);
+  }
+  50% {
+    box-shadow:
+      inset 0 1px 0 rgba(216, 188, 126, 0.35),
+      0 40px 80px rgba(0, 0, 0, 0.75),
+      0 30px 130px rgba(168, 17, 31, 0.6);
+  }
+}
+
+@keyframes expLineDraw {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes expNodePop {
+  from { transform: scale(0); }
+  to { transform: scale(1); }
+}
+
+@keyframes expConnGrow {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+
+@keyframes expCardFromBelow {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes expCardFromAbove {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes expFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes buddyRingPulse {
+  0%, 100% { stroke-dashoffset: 0; }
+  50% { stroke-dashoffset: 18; }
+}

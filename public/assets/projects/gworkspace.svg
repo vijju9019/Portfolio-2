@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600">
+  <defs>
+    <radialGradient id="g2" cx="30%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#8B0D1A" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#0B0B0B" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="960" height="600" fill="#0B0B0B"/>
+  <rect width="960" height="600" fill="url(#g2)"/>
+  <!-- Draggable Window 1 -->
+  <rect x="64" y="68" width="470" height="330" rx="16" fill="#141414" stroke="#8B0D1A" stroke-opacity="0.65" stroke-width="1.5"/>
+  <rect x="64" y="68" width="470" height="40" rx="16" fill="#1D1D1D"/>
+  <circle cx="88" cy="88" r="5" fill="#E03A4E"/>
+  <circle cx="106" cy="88" r="5" fill="#F5F2ED" fill-opacity="0.3"/>
+  <text x="128" y="92" font-family="ui-monospace, monospace" font-size="11" fill="#F5F2ED" fill-opacity="0.8">TENANT A · FILE MANAGER</text>
+  <rect x="92" y="132" width="120" height="90" rx="10" fill="#1B1B1B" stroke="#F5F2ED" stroke-opacity="0.1"/>
+  <rect x="234" y="132" width="120" height="90" rx="10" fill="#1B1B1B" stroke="#F5F2ED" stroke-opacity="0.1"/>
+  <rect x="376" y="132" width="120" height="90" rx="10" fill="#1E0E11" stroke="#8B0D1A" stroke-opacity="0.6"/>
+  <text x="152" y="182" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" fill="#F5F2ED">Docs/</text>
+  <text x="294" y="182" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" fill="#F5F2ED">Assets/</text>
+  <text x="436" y="182" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" fill="#E03A4E">Sandbox/</text>
+  <text x="92" y="274" font-family="ui-monospace, monospace" font-size="11" fill="#F5F2ED" fill-opacity="0.6">Electron webview partition: persist:tenant-a</text>
+  <text x="92" y="302" font-family="ui-monospace, monospace" font-size="11" fill="#E03A4E">● Real-time Supabase state sync active</text>
+  <!-- Draggable Window 2 -->
+  <rect x="420" y="190" width="470" height="310" rx="16" fill="#111111" stroke="#F5F2ED" stroke-opacity="0.2" stroke-width="1.5"/>
+  <rect x="420" y="190" width="470" height="40" rx="16" fill="#1A1A1A"/>
+  <circle cx="444" cy="210" r="5" fill="#E03A4E"/>
+  <text x="466" y="214" font-family="ui-monospace, monospace" font-size="11" fill="#F5F2ED">CLOUD OS · RESUME-ANYWHERE STATE</text>
+  <rect x="448" y="256" width="414" height="58" rx="10" fill="#180D0F" stroke="#8B0D1A" stroke-opacity="0.5"/>
+  <text x="468" y="282" font-family="ui-monospace, monospace" font-size="11" fill="#E03A4E" font-weight="700">WORKSPACE SERIALIZATION</text>
+  <text x="468" y="302" font-family="ui-monospace, monospace" font-size="11" fill="#F5F2ED" fill-opacity="0.75">Window bounds · tabs · sessions synced</text>
+  <rect x="448" y="332" width="198" height="128" rx="10" fill="#161616" stroke="#F5F2ED" stroke-opacity="0.08"/>
+  <rect x="664" y="332" width="198" height="128" rx="10" fill="#161616" stroke="#F5F2ED" stroke-opacity="0.08"/>
+  <text x="547" y="400" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" fill="#F5F2ED">CONTEXT ISOLATION</text>
+  <text x="763" y="400" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" fill="#E03A4E">MULTI-TENANT OS</text>
+  <!-- Dock -->
+  <rect x="280" y="528" width="400" height="44" rx="22" fill="#161616" stroke="#F5F2ED" stroke-opacity="0.16"/>
+  <circle cx="340" cy="550" r="10" fill="#8B0D1A"/>
+  <circle cx="400" cy="550" r="10" fill="#F5F2ED" fill-opacity="0.25"/>
+  <circle cx="460" cy="550" r="10" fill="#F5F2ED" fill-opacity="0.25"/>
+  <circle cx="520" cy="550" r="10" fill="#E03A4E"/>
+  <circle cx="580" cy="550" r="10" fill="#F5F2ED" fill-opacity="0.25"/>
+  <circle cx="640" cy="550" r="10" fill="#F5F2ED" fill-opacity="0.25"/>
+</svg>
