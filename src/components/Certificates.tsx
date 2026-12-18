@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Award, ChevronLeft, ChevronRight, Cloud, Code2, Cpu, ShieldCheck, Trophy } from "lucide-react";
+import { ChevronLeft, ChevronRight, Cloud, Code2, Cpu, ShieldCheck, Trophy } from "lucide-react";
 import { portfolioData, type CertificateEntry } from "../data/portfolio";
 import { useSlideActive } from "../hooks/useSlideActive";
 import { SectionHeader } from "./SectionHeader";
@@ -49,6 +49,36 @@ const CameraPhotoFrame = ({
   </div>
 );
 
+
+const CertMetaFooter = ({ cert, dark = false }: { cert: CertificateEntry; dark?: boolean }) => {
+  const line = dark ? "bg-[#C9A96A]/50" : "bg-[#111827]/35";
+  const label = dark ? "text-[#D8BC7E]/85" : "text-[#334155]";
+  const val = dark ? "text-[#F5F2ED]/85" : "text-[#0F172A]";
+  return (
+    <div className={`relative z-10 flex items-center justify-between gap-3 pt-2 mt-1 border-t ${dark ? "border-[#C9A96A]/35" : "border-[#CBD5E1]/70"}`}>
+      <div className="min-w-0 flex-1 pr-2">
+        <div className="h-3.5" aria-hidden="true" />
+        <div className={`w-24 h-[1px] ${line} mb-0.5`} />
+        <p className={`font-serif font-bold text-[10px] leading-tight truncate ${val}`}>
+          {cert.signatoryName || "Authorized Signatory"}
+        </p>
+        <p className={`font-mono text-[7.5px] uppercase tracking-wider truncate ${label}`}>
+          {cert.signatoryTitle || cert.issuer}
+        </p>
+      </div>
+      <div className={`w-[1px] h-9 shrink-0 ${line}`} aria-hidden="true" />
+      <div className="min-w-0 flex-1 pl-2 text-left font-mono text-[8px] leading-snug">
+        <p className={label}>
+          Date : <span className={`font-semibold ${val}`}>{cert.date || "—"}</span>
+        </p>
+        <p className={`truncate ${label}`}>
+          Cert ID : <span className={`font-semibold ${val}`}>{cert.credentialId || "Add in portfolio.ts"}</span>
+        </p>
+      </div>
+    </div>
+  );
+};
+
 const AwsCloudCert = ({ cert }: { cert: CertificateEntry }) => (
   <div className="w-full h-full bg-[#F8FAFC] text-[#111827] flex flex-col justify-between overflow-hidden relative">
     {/* Dark Navy Top Banner */}
@@ -77,14 +107,9 @@ const AwsCloudCert = ({ cert }: { cert: CertificateEntry }) => (
         {cert.title}
       </p>
     </div>
-    {/* Bottom Ribbon */}
-    <div className="px-5 py-2.5 bg-[#EEF2F6] border-t border-[#CBD5E1] flex items-center justify-between">
-      <span className="font-mono text-[9px] uppercase tracking-wider text-[#334155]">
-        Amazon Web Services
-      </span>
-      <span className="w-7 h-7 rounded-full bg-[#232F3E] border-2 border-[#FF9900] flex items-center justify-center">
-        <Award className="w-3.5 h-3.5 text-[#FF9900]" />
-      </span>
+    {/* Bottom Signature / Date / ID Metadata */}
+    <div className="px-4 pb-2.5 pt-1 bg-[#EEF2F6]">
+      <CertMetaFooter cert={cert} />
     </div>
   </div>
 );
@@ -115,12 +140,7 @@ const AwsMlCert = ({ cert }: { cert: CertificateEntry }) => (
         </p>
       </div>
 
-      <div className="flex items-center justify-between pt-2 border-t border-[#E2E8F0]">
-        <span className="font-sans text-[10px] font-semibold text-[#1E293B]">Amazon Web Services</span>
-        <span className="font-mono text-[8.5px] uppercase tracking-widest px-2 py-0.5 rounded-full bg-[#EEF2FF] text-[#4338CA] font-bold">
-          Verified
-        </span>
-      </div>
+      <CertMetaFooter cert={cert} />
     </div>
   </div>
 );
@@ -162,12 +182,7 @@ const InfosysCert = ({ cert }: { cert: CertificateEntry }) => (
       </p>
     </div>
 
-    <div className="relative z-10 flex items-end justify-between pt-2 border-t border-[#CBD5E1]">
-      <span className="font-sans text-[10px] text-[#475569] font-medium">Infosys Springboard</span>
-      <div className="w-8 h-8 rounded-full bg-[#007CC3] text-white flex items-center justify-center shadow">
-        <ShieldCheck className="w-4 h-4" />
-      </div>
-    </div>
+    <CertMetaFooter cert={cert} />
   </div>
 );
 
@@ -199,12 +214,7 @@ const IbmCert = ({ cert }: { cert: CertificateEntry }) => (
       </p>
     </div>
 
-    <div className="flex items-center justify-between pt-2 border-t border-[#E0E0E0]">
-      <span className="font-mono text-[9px] uppercase tracking-widest text-[#525252]">
-        Issued by IBM
-      </span>
-      <span className="inline-block w-14 h-[6px] bg-gradient-to-r from-[#0F62FE] to-[#002D9C]" />
-    </div>
+    <CertMetaFooter cert={cert} />
   </div>
 );
 
@@ -234,14 +244,7 @@ const CiscoCert = ({ cert }: { cert: CertificateEntry }) => (
       </p>
     </div>
 
-    <div className="relative z-10 flex items-center justify-between px-1 pb-1">
-      <span className="font-mono text-[8.5px] uppercase tracking-widest text-[#0B2B36]/65">
-        Verified Record
-      </span>
-      <span className="px-2.5 py-0.5 rounded-full bg-[#049FD9] text-white font-mono text-[8.5px] uppercase tracking-widest font-bold">
-        Completed
-      </span>
-    </div>
+    <CertMetaFooter cert={cert} />
   </div>
 );
 
@@ -270,11 +273,7 @@ const HonorPlaque = ({ cert }: { cert: CertificateEntry }) => (
       </p>
     </div>
 
-    <div className="relative z-10 flex items-center justify-center pt-1">
-      <span className="font-mono text-[8.5px] uppercase tracking-[0.25em] text-[#C9A96A]/85">
-        Verified Milestones
-      </span>
-    </div>
+    <CertMetaFooter cert={cert} dark />
   </div>
 );
 

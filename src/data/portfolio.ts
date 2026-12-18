@@ -49,6 +49,10 @@ export interface CertificateEntry {
   description: string;
   covers: string[];
   accentLabel: string;
+  date?: string;
+  credentialId?: string;
+  signatoryName?: string;
+  signatoryTitle?: string;
 }
 
 export interface ExperienceEntry {
