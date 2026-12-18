@@ -427,7 +427,7 @@ export const portfolioData = {
       title: "Agentic AI Engineering: Skills for the Next Era of Jobs",
       issuer: "AlmaBetter · NSDC",
       category: "CERTIFICATE",
-      accentLabel: "CERT 01 / 01",
+      accentLabel: "CERT 01 / 02",
       image: "/assets/certificates/almabetter-agentic-ai.jpg",
       date: "17/11/2026",
       credentialId: "ABAI-2611-0044",
@@ -436,6 +436,20 @@ export const portfolioData = {
       description:
         "Awarded upon completion of a 2-hour immersive workshop featuring practical, hands-on AI activities conducted by AlmaBetter in association with NSDC (National Skill Development Corporation).",
       covers: ["Agentic AI", "AlmaBetter", "NSDC", "Hands-On Workshop"],
+    },
+    {
+      id: "cisco-data-science-python",
+      title: "Data Science Essentials with Python",
+      issuer: "Cisco Networking Academy",
+      category: "CERTIFICATION",
+      accentLabel: "CERT 02 / 02",
+      image: "/assets/certificates/cisco-data-science-python.jpg",
+      date: "04 Nov 2025",
+      signatoryName: "Lynn Bloomer",
+      signatoryTitle: "Director, Cisco Networking Academy",
+      description:
+        "Awarded to Vijay Purandare for successfully completing Data Science Essentials with Python offered by Networking Academy through the Cisco Networking Academy program.",
+      covers: ["Data Science", "Python", "Cisco Networking Academy"],
     },
   ] as CertificateEntry[],
 

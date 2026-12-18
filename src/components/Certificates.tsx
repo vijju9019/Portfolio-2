@@ -298,7 +298,7 @@ export const Certificates = () => {
                     </h3>
                     <div className="relative z-10 w-14 h-[1px] bg-[#C9A96A]/70 mt-5 mb-6" />
                     <span className="relative z-10 font-mono text-[11px] uppercase tracking-[0.22em] text-[#F5F2ED]/75 group-hover:text-[#F5F2ED] transition-colors">
-                      {totalPages} Verified Certificate · Click to Open →
+                      {totalPages} Verified {totalPages === 1 ? "Certificate" : "Certificates"} · Click to Open →
                     </span>
                   </button>
                 </div>
