@@ -1,9 +1,61 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { ChevronLeft, ChevronRight, Maximize2, ShieldCheck, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, ExternalLink, Maximize2, ShieldCheck, X } from "lucide-react";
 import { portfolioData, type CertificateEntry } from "../data/portfolio";
 import { useSlideActive } from "../hooks/useSlideActive";
 import { SectionHeader } from "./SectionHeader";
+
+const InfosysCertificatePreview = ({ cert }: { cert: CertificateEntry }) => (
+  <div className="w-full h-full bg-white text-[#141414] flex flex-col justify-between p-5 rounded-lg border-2 border-[#C9A96A]/65 shadow-[0_12px_28px_rgba(0,0,0,0.28)] relative overflow-hidden">
+    <div className="text-center pt-1">
+      <div className="font-sans font-bold text-2xl text-[#007CC3] leading-none">Infosys<sup className="text-[10px]">®</sup></div>
+      <div className="font-sans text-[9px] text-[#007CC3]/80 tracking-wide">Navigate your next</div>
+    </div>
+
+    <div className="flex items-center justify-center gap-2 my-2">
+      <span className="h-[1px] flex-1 bg-gradient-to-r from-transparent to-[#007CC3]/45" />
+      <span className="font-sans text-[11px] font-semibold tracking-[0.14em] text-[#007CC3] uppercase whitespace-nowrap">
+        Course Completion Certificate
+      </span>
+      <span className="h-[1px] flex-1 bg-gradient-to-l from-transparent to-[#007CC3]/45" />
+    </div>
+
+    <div className="text-center my-auto px-2">
+      <p className="font-sans text-[10px] text-[#334155] mb-1">The certificate is awarded to</p>
+      <p className="font-sans font-extrabold text-xl text-[#007CC3] mb-1.5">Vijaykumar Purandare</p>
+      <p className="font-sans text-[10px] text-[#334155] mb-1">for successfully completing the course</p>
+      <p className="font-sans font-bold text-[14px] text-[#0B0B0B] leading-snug mb-1.5">{cert.title}</p>
+      <p className="font-sans text-[10px] text-[#334155] mb-2">on {cert.date}</p>
+      <div className="inline-flex items-center gap-1.5 text-sm font-bold mb-1">
+        <span className="text-[#007CC3]">Infosys</span>
+        <span className="text-[#94A3B8]">|</span>
+        <span className="text-[#E06D3E]">Springboard</span>
+      </div>
+      <p className="font-sans italic text-[10px] text-[#E06D3E]">Congratulations! You make us proud!</p>
+    </div>
+
+    <div className="flex items-end justify-between gap-2 pt-2 border-t border-[#E2E8F0] text-[8.5px]">
+      <div className="text-left">
+        <span className="text-[#64748B] block">Issued on: {cert.date}</span>
+        {cert.verifyUrl && (
+          <a
+            href={cert.verifyUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 text-[#007CC3] font-semibold hover:underline"
+          >
+            verify.onwingspan.com
+            <ExternalLink className="w-2.5 h-2.5" />
+          </a>
+        )}
+      </div>
+      <div className="text-right">
+        <p className="font-sans font-bold text-[#0F172A] leading-tight">{cert.signatoryName}</p>
+        <p className="font-sans text-[7.5px] text-[#475569] leading-tight">SVP &amp; Head, ETA · Infosys Ltd</p>
+      </div>
+    </div>
+  </div>
+);
 
 export const Certificates = () => {
   const certs = portfolioData.certificates;
@@ -171,14 +223,26 @@ export const Certificates = () => {
                     <span className="font-mono text-[10px] uppercase tracking-widest text-[#141414]/55">
                       {activeCert.signatoryName ? `${activeCert.signatoryName} · ${activeCert.signatoryTitle || ""}` : activeCert.issuer}
                     </span>
-                    <button
-                      type="button"
-                      onClick={() => setZoomed(activeCert)}
-                      className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-widest text-[#8B0D1A] hover:underline cursor-pointer"
-                    >
-                      <Maximize2 className="w-3.5 h-3.5" />
-                      Full View
-                    </button>
+                    {activeCert.image ? (
+                      <button
+                        type="button"
+                        onClick={() => setZoomed(activeCert)}
+                        className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-widest text-[#8B0D1A] hover:underline cursor-pointer"
+                      >
+                        <Maximize2 className="w-3.5 h-3.5" />
+                        Full View
+                      </button>
+                    ) : activeCert.verifyUrl ? (
+                      <a
+                        href={activeCert.verifyUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-widest text-[#8B0D1A] hover:underline"
+                      >
+                        Verify
+                        <ExternalLink className="w-3 h-3" />
+                      </a>
+                    ) : null}
                   </div>
                 </div>
 
@@ -195,22 +259,28 @@ export const Certificates = () => {
                 >
                   {isOpen && (
                     <div className="w-full h-full p-5 flex flex-col justify-between text-[#141414]">
-                      <button
-                        type="button"
-                        onClick={() => setZoomed(activeCert)}
-                        className="relative flex-1 min-h-0 rounded-lg overflow-hidden border-2 border-[#C9A96A]/65 bg-white shadow-[0_12px_28px_rgba(0,0,0,0.28)] cursor-zoom-in group flex items-center justify-center p-2"
-                        aria-label={`View full size certificate: ${activeCert.title}`}
-                      >
-                        <img
-                          src={activeCert.image}
-                          alt={activeCert.title}
-                          className="w-full h-full object-contain transition-transform duration-500 group-hover:scale-[1.03]"
-                        />
-                        <span className="absolute bottom-2 right-2 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#0B0B0B]/80 text-[#F5F2ED] font-mono text-[10px] uppercase tracking-wider opacity-0 group-hover:opacity-100 transition-opacity">
-                          <Maximize2 className="w-3 h-3" />
-                          Zoom
-                        </span>
-                      </button>
+                      {activeCert.image ? (
+                        <button
+                          type="button"
+                          onClick={() => setZoomed(activeCert)}
+                          className="relative flex-1 min-h-0 rounded-lg overflow-hidden border-2 border-[#C9A96A]/65 bg-white shadow-[0_12px_28px_rgba(0,0,0,0.28)] cursor-zoom-in group flex items-center justify-center p-2"
+                          aria-label={`View full size certificate: ${activeCert.title}`}
+                        >
+                          <img
+                            src={activeCert.image}
+                            alt={activeCert.title}
+                            className="w-full h-full object-contain transition-transform duration-500 group-hover:scale-[1.03]"
+                          />
+                          <span className="absolute bottom-2 right-2 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#0B0B0B]/80 text-[#F5F2ED] font-mono text-[10px] uppercase tracking-wider opacity-0 group-hover:opacity-100 transition-opacity">
+                            <Maximize2 className="w-3 h-3" />
+                            Zoom
+                          </span>
+                        </button>
+                      ) : (
+                        <div className="flex-1 min-h-0">
+                          <InfosysCertificatePreview cert={activeCert} />
+                        </div>
+                      )}
 
                       <div className="flex items-center justify-between pt-3 mt-1">
                         <button
@@ -313,13 +383,19 @@ export const Certificates = () => {
                 key={cert.id}
                 className="rounded-2xl border border-[#C9A96A]/35 bg-[#121212] p-4 overflow-hidden"
               >
-                <button
-                  type="button"
-                  onClick={() => setZoomed(cert)}
-                  className="w-full rounded-xl overflow-hidden border border-[#F5F2ED]/10 bg-white mb-4 cursor-zoom-in"
-                >
-                  <img src={cert.image} alt={cert.title} className="w-full h-auto object-contain" />
-                </button>
+                {cert.image ? (
+                  <button
+                    type="button"
+                    onClick={() => setZoomed(cert)}
+                    className="w-full rounded-xl overflow-hidden border border-[#F5F2ED]/10 bg-white mb-4 cursor-zoom-in"
+                  >
+                    <img src={cert.image} alt={cert.title} className="w-full h-auto object-contain" />
+                  </button>
+                ) : (
+                  <div className="mb-4 h-[260px]">
+                    <InfosysCertificatePreview cert={cert} />
+                  </div>
+                )}
                 <span className="font-mono text-[10px] uppercase tracking-widest text-[#E03A4E] block mb-1">
                   {cert.issuer}
                 </span>

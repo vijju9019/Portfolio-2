@@ -54,6 +54,7 @@ export interface CertificateEntry {
   credentialId?: string;
   signatoryName?: string;
   signatoryTitle?: string;
+  verifyUrl?: string;
 }
 
 export interface ExperienceEntry {
@@ -427,7 +428,7 @@ export const portfolioData = {
       title: "Agentic AI Engineering: Skills for the Next Era of Jobs",
       issuer: "AlmaBetter · NSDC",
       category: "CERTIFICATE",
-      accentLabel: "CERT 01 / 03",
+      accentLabel: "CERT 01 / 05",
       image: "/assets/certificates/almabetter-agentic-ai.jpg",
       date: "17/11/2026",
       credentialId: "ABAI-2611-0044",
@@ -442,7 +443,7 @@ export const portfolioData = {
       title: "Data Science Essentials with Python",
       issuer: "Cisco Networking Academy",
       category: "CERTIFICATION",
-      accentLabel: "CERT 02 / 03",
+      accentLabel: "CERT 02 / 05",
       image: "/assets/certificates/cisco-data-science-python.jpg",
       date: "04 Nov 2025",
       signatoryName: "Lynn Bloomer",
@@ -456,7 +457,7 @@ export const portfolioData = {
       title: "Fundamentals of Machine Learning and Artificial Intelligence",
       issuer: "AWS Training & Certification",
       category: "CERTIFICATION",
-      accentLabel: "CERT 03 / 03",
+      accentLabel: "CERT 03 / 05",
       image: "/assets/certificates/aws-ml-ai.jpg",
       date: "December 01, 2025",
       signatoryName: "Michelle Vaz",
@@ -464,6 +465,34 @@ export const portfolioData = {
       description:
         "Completion Certificate awarded to Vijay Purandare by AWS Training & Certification for completing Fundamentals of Machine Learning and Artificial Intelligence.",
       covers: ["Machine Learning", "Artificial Intelligence", "AWS"],
+    },
+    {
+      id: "infosys-ai",
+      title: "Artificial Intelligence",
+      issuer: "Infosys Springboard",
+      category: "CERTIFICATION",
+      accentLabel: "CERT 04 / 05",
+      date: "November 23, 2026",
+      signatoryName: "Satheesha B. Nanjappa",
+      signatoryTitle: "SVP & Head, Education, Training & Assessment, Infosys",
+      verifyUrl: "https://verify.onwingspan.com",
+      description:
+        "Course Completion Certificate awarded to Vijaykumar Purandare by Infosys Springboard for successfully completing Artificial Intelligence on November 23, 2026.",
+      covers: ["Artificial Intelligence", "Infosys Springboard", "Verified"],
+    },
+    {
+      id: "infosys-se-agile",
+      title: "Software Engineering and Agile software development",
+      issuer: "Infosys Springboard",
+      category: "CERTIFICATION",
+      accentLabel: "CERT 05 / 05",
+      date: "November 23, 2026",
+      signatoryName: "Satheesha B. Nanjappa",
+      signatoryTitle: "SVP & Head, Education, Training & Assessment, Infosys",
+      verifyUrl: "https://verify.onwingspan.com",
+      description:
+        "Course Completion Certificate awarded to Vijaykumar Purandare by Infosys Springboard for successfully completing Software Engineering and Agile software development on November 23, 2026.",
+      covers: ["Software Engineering", "Agile", "Infosys Springboard"],
     },
   ] as CertificateEntry[],
 
