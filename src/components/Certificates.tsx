@@ -1,137 +1,322 @@
 import { useEffect, useRef, useState } from "react";
-import { Award, ChevronLeft, ChevronRight, ShieldCheck, Trophy } from "lucide-react";
+import { Award, ChevronLeft, ChevronRight, Cloud, Code2, Cpu, ShieldCheck, Trophy } from "lucide-react";
 import { portfolioData, type CertificateEntry } from "../data/portfolio";
 import { useSlideActive } from "../hooks/useSlideActive";
 import { SectionHeader } from "./SectionHeader";
 
-function getIssuerTheme(issuer: string) {
-  const s = issuer.toLowerCase();
-  if (s.includes("aws") || s.includes("amazon web")) {
-    return { code: "AWS", accent: "#C47D18", bg: "#232F3E", ring: "#FF9900", label: "Amazon Web Services" };
-  }
-  if (s.includes("ibm")) {
-    return { code: "IBM", accent: "#0F62FE", bg: "#0B2545", ring: "#4589FF", label: "IBM SkillsBuild" };
-  }
-  if (s.includes("cisco")) {
-    return { code: "CISCO", accent: "#049FD9", bg: "#062B3A", ring: "#00BCEB", label: "Cisco Networking Academy" };
-  }
-  if (s.includes("infosys")) {
-    return { code: "INFY", accent: "#007CC3", bg: "#0B2540", ring: "#3FA9F5", label: "Infosys Springboard" };
-  }
-  return { code: "HONOR", accent: "#8B0D1A", bg: "#3B0A10", ring: "#C9A96A", label: "Hackathons & DSA" };
-}
-
-const RealisticCertificateCard = ({ cert, compact = false }: { cert: CertificateEntry; compact?: boolean }) => {
-  const theme = getIssuerTheme(cert.issuer);
-  const isAchievement = cert.category === "ACHIEVEMENT";
-
-  return (
+const CameraPhotoFrame = ({
+  tilt,
+  children,
+}: {
+  tilt: string;
+  children: React.ReactNode;
+}) => (
+  <div
+    className="relative w-full h-full rounded-md p-2.5 flex items-center justify-center overflow-hidden"
+    style={{
+      background: "radial-gradient(circle at 22% 18%, #2a2421 0%, #171412 58%, #0f0d0c 100%)",
+      boxShadow: "inset 0 2px 14px rgba(0,0,0,0.65)",
+    }}
+  >
+    {/* Subtle desk grain light */}
     <div
-      className={`relative rounded-lg border-2 border-[#C9A96A]/85 bg-gradient-to-br from-[#FFFDF8] via-[#FAF6EE] to-[#F1EADB] text-[#141414] overflow-hidden flex flex-col justify-between shadow-[inset_0_0_24px_rgba(201,169,106,0.22)] ${
-        compact ? "p-5" : "p-6 h-full"
-      }`}
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 opacity-20"
+      style={{
+        background:
+          "linear-gradient(125deg, rgba(255,244,225,0.22) 0%, transparent 42%, rgba(0,0,0,0.4) 100%)",
+      }}
+    />
+    {/* Tilted physical document with realistic shadow + soft phone-camera glare */}
+    <div
+      className="relative w-full h-full transition-transform duration-500 hover:rotate-0 hover:scale-[1.015]"
+      style={{
+        transform: `rotate(${tilt})`,
+        boxShadow: "0 14px 28px rgba(0,0,0,0.65), 0 3px 8px rgba(0,0,0,0.45)",
+      }}
     >
-      {/* Inner double ornamental border */}
-      <div className="pointer-events-none absolute inset-[6px] border border-[#C9A96A]/65 rounded-[5px]" />
-      <div className="pointer-events-none absolute inset-[9px] border border-dashed border-[#C9A96A]/45 rounded-[3px]" />
-
-      {/* Gold corner ornaments */}
-      <span className="pointer-events-none absolute top-2 left-2 w-3.5 h-3.5 border-t-2 border-l-2 border-[#8B0D1A]" />
-      <span className="pointer-events-none absolute top-2 right-2 w-3.5 h-3.5 border-t-2 border-r-2 border-[#8B0D1A]" />
-      <span className="pointer-events-none absolute bottom-2 left-2 w-3.5 h-3.5 border-b-2 border-l-2 border-[#8B0D1A]" />
-      <span className="pointer-events-none absolute bottom-2 right-2 w-3.5 h-3.5 border-b-2 border-r-2 border-[#8B0D1A]" />
-
-      {/* Subtle watermark behind certificate text */}
+      {children}
+      {/* Soft angled window-light sheen across the paper */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden opacity-[0.045] select-none"
-      >
-        <span className="font-display font-black text-7xl tracking-[0.2em] uppercase -rotate-12 text-[#8B0D1A]">
-          {isAchievement ? "HONOR" : "CERTIFIED"}
-        </span>
-      </div>
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            "linear-gradient(112deg, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0.03) 32%, transparent 55%, rgba(0,0,0,0.09) 100%)",
+        }}
+      />
+    </div>
+  </div>
+);
 
-      {/* Top Header Strip */}
-      <div className="relative z-10 flex items-center justify-between gap-2 pb-2 border-b border-[#C9A96A]/45">
-        <div
-          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded text-[10px] font-mono font-bold tracking-widest text-white shadow-sm"
-          style={{ backgroundColor: theme.bg, borderBottom: `2px solid ${theme.ring}` }}
-        >
-          {isAchievement ? <Trophy className="w-3 h-3 text-[#D8BC7E]" /> : <ShieldCheck className="w-3 h-3 text-[#D8BC7E]" />}
-          <span>{theme.code}</span>
+const AwsCloudCert = ({ cert }: { cert: CertificateEntry }) => (
+  <div className="w-full h-full bg-[#F8FAFC] text-[#111827] flex flex-col justify-between overflow-hidden relative">
+    {/* Dark Navy Top Banner */}
+    <div className="bg-[#232F3E] text-white px-5 py-3.5 flex items-center justify-between border-b-4 border-[#FF9900]">
+      <div className="flex items-center gap-2">
+        <Cloud className="w-5 h-5 text-[#FF9900]" />
+        <span className="font-sans font-bold text-sm tracking-tight">aws</span>
+        <span className="text-[10px] font-mono text-white/70 ml-1">training &amp; certification</span>
+      </div>
+      <span className="text-[9px] font-mono uppercase tracking-widest bg-[#FF9900]/20 text-[#FFB84D] px-2 py-0.5 rounded">
+        Foundational
+      </span>
+    </div>
+    {/* Body */}
+    <div className="px-5 py-4 flex-1 flex flex-col justify-center">
+      <p className="font-sans text-[10px] uppercase tracking-[0.18em] text-[#64748B] font-semibold mb-1">
+        AWS Certification
+      </p>
+      <p className="font-sans font-extrabold text-2xl sm:text-[26px] text-[#0F172A] leading-tight mb-2">
+        {portfolioData.personal.fullName}
+      </p>
+      <p className="font-sans text-[11px] text-[#475569] mb-1">
+        Has successfully met the requirements for
+      </p>
+      <p className="font-sans font-bold text-lg text-[#C47D18] leading-snug">
+        {cert.title}
+      </p>
+    </div>
+    {/* Bottom Ribbon */}
+    <div className="px-5 py-2.5 bg-[#EEF2F6] border-t border-[#CBD5E1] flex items-center justify-between">
+      <span className="font-mono text-[9px] uppercase tracking-wider text-[#334155]">
+        Amazon Web Services
+      </span>
+      <span className="w-7 h-7 rounded-full bg-[#232F3E] border-2 border-[#FF9900] flex items-center justify-center">
+        <Award className="w-3.5 h-3.5 text-[#FF9900]" />
+      </span>
+    </div>
+  </div>
+);
+
+const AwsMlCert = ({ cert }: { cert: CertificateEntry }) => (
+  <div className="w-full h-full bg-[#FFFFFF] text-[#111] flex overflow-hidden relative border border-[#E2E8F0]">
+    {/* Vertical Left Indigo Accent */}
+    <div className="w-4 h-full bg-gradient-to-b from-[#232F3E] via-[#4338CA] to-[#FF9900] shrink-0" />
+    <div className="flex-1 p-5 flex flex-col justify-between">
+      <div className="flex items-start justify-between">
+        <div>
+          <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-[#4338CA] font-bold block">
+            AWS Skill Builder
+          </span>
+          <span className="font-sans text-[10px] text-[#64748B]">Digital Credential</span>
         </div>
-        <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-[#8B0D1A] font-semibold">
-          {isAchievement ? "Certificate of Achievement" : "Certificate of Completion"}
-        </span>
+        <Cpu className="w-6 h-6 text-[#4338CA]" />
       </div>
 
-      {/* Center Content */}
-      <div className="relative z-10 flex flex-col items-center text-center my-auto py-3 px-2">
-        <p className="font-serif italic text-[11px] text-[#3A3228]/80 mb-1">
-          This is to proudly certify that
-        </p>
-        <p className={`font-script text-[#0B0B0B] leading-none mb-1.5 ${compact ? "text-3xl" : "text-4xl"}`}>
+      <div className="my-auto py-2">
+        <p className="font-serif text-[11px] italic text-[#475569] mb-1">Presented to</p>
+        <p className="font-sans font-black text-2xl text-[#1E1B4B] tracking-tight mb-2">
           {portfolioData.personal.fullName}
         </p>
-        <div className="w-36 h-[1px] bg-gradient-to-r from-transparent via-[#C9A96A] to-transparent mb-2.5" />
-
-        <p className="font-serif italic text-[10.5px] text-[#3A3228]/75 mb-1.5">
-          {isAchievement
-            ? "has earned distinguished recognition in"
-            : "has successfully completed the credential"}
-        </p>
-
-        <h4
-          className={`font-display font-black uppercase tracking-tight text-[#8B0D1A] leading-[1.03] max-w-[300px] mb-2 ${
-            compact ? "text-xl" : "text-2xl"
-          }`}
-        >
+        <div className="w-12 h-[3px] bg-[#FF9900] mb-2" />
+        <p className="font-sans font-bold text-[15px] text-[#312E81] leading-snug">
           {cert.title}
-        </h4>
-
-        <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#2A241D]/75 font-semibold">
-          {cert.issuer}
         </p>
       </div>
 
-      {/* Bottom Signature + Embossed Gold Seal */}
-      <div className="relative z-10 flex items-end justify-between gap-2 pt-2 border-t border-[#C9A96A]/45">
-        <div className="text-left">
-          <p className="font-script text-base text-[#1E1A16] leading-none mb-0.5">
-            {theme.code} Academy
-          </p>
-          <div className="w-24 h-[1px] bg-[#1E1A16]/45 mb-0.5" />
-          <span className="font-mono text-[8px] uppercase tracking-widest text-[#3A3228]/70 block">
-            Issuing Organization
-          </span>
-        </div>
-
-        {/* Embossed gold rosette seal */}
-        <div className="relative flex items-center justify-center shrink-0">
-          <div
-            className="w-11 h-11 rounded-full flex items-center justify-center border-2 border-[#FFF8E6] shadow-[0_3px_10px_rgba(139,13,26,0.35)]"
-            style={{
-              background: "radial-gradient(circle at 35% 30%, #F2D89B 0%, #C9A96A 55%, #8D6A2F 100%)",
-            }}
-          >
-            <div className="w-8 h-8 rounded-full border border-dashed border-[#5A3F13]/70 flex items-center justify-center">
-              <Award className="w-4 h-4 text-[#4A0810]" />
-            </div>
-          </div>
-        </div>
-
-        <div className="text-right">
-          <p className="font-mono text-[9px] font-bold uppercase tracking-widest text-[#8B0D1A] leading-none mb-1">
-            {cert.category}
-          </p>
-          <div className="w-24 h-[1px] bg-[#1E1A16]/45 mb-0.5 ml-auto" />
-          <span className="font-mono text-[8px] uppercase tracking-widest text-[#3A3228]/70 block">
-            Verified Record
-          </span>
-        </div>
+      <div className="flex items-center justify-between pt-2 border-t border-[#E2E8F0]">
+        <span className="font-sans text-[10px] font-semibold text-[#1E293B]">Amazon Web Services</span>
+        <span className="font-mono text-[8.5px] uppercase tracking-widest px-2 py-0.5 rounded-full bg-[#EEF2FF] text-[#4338CA] font-bold">
+          Verified
+        </span>
       </div>
     </div>
-  );
+  </div>
+);
+
+const InfosysCert = ({ cert }: { cert: CertificateEntry }) => (
+  <div className="w-full h-full bg-[#FBFCFE] text-[#0F172A] flex flex-col justify-between p-5 relative overflow-hidden border border-[#BFDBFE]">
+    {/* Corner geometric wave */}
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute -top-10 -right-10 w-40 h-40 rounded-full bg-[#007CC3]/15"
+    />
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute -bottom-12 -left-10 w-36 h-36 rounded-full bg-[#007CC3]/12"
+    />
+
+    <div className="relative z-10 flex items-center justify-between">
+      <div>
+        <span className="font-sans font-black text-base text-[#007CC3] tracking-tight">Infosys</span>
+        <span className="font-sans text-xs text-[#475569] ml-1.5 font-medium">Springboard</span>
+      </div>
+      <span className="font-mono text-[9px] uppercase tracking-widest text-[#007CC3] border border-[#007CC3]/40 px-2 py-0.5 rounded">
+        Course Completion
+      </span>
+    </div>
+
+    <div className="relative z-10 text-center my-auto px-2">
+      <p className="font-sans text-[10px] uppercase tracking-[0.22em] text-[#64748B] mb-2">
+        Certificate of Completion
+      </p>
+      <p className="font-serif italic text-3xl text-[#0C4A6E] leading-none mb-2">
+        {portfolioData.personal.fullName}
+      </p>
+      <p className="font-sans text-[11px] text-[#334155] mb-1.5">
+        has successfully completed the course
+      </p>
+      <p className="font-sans font-bold text-lg text-[#007CC3] leading-snug">
+        {cert.title}
+      </p>
+    </div>
+
+    <div className="relative z-10 flex items-end justify-between pt-2 border-t border-[#CBD5E1]">
+      <span className="font-sans text-[10px] text-[#475569] font-medium">Infosys Springboard</span>
+      <div className="w-8 h-8 rounded-full bg-[#007CC3] text-white flex items-center justify-center shadow">
+        <ShieldCheck className="w-4 h-4" />
+      </div>
+    </div>
+  </div>
+);
+
+const IbmCert = ({ cert }: { cert: CertificateEntry }) => (
+  <div className="w-full h-full bg-white text-[#161616] flex flex-col justify-between p-5 relative overflow-hidden">
+    {/* Iconic minimal IBM 8-bar top rule */}
+    <div className="flex flex-col gap-[2px] mb-2">
+      <div className="h-[2px] w-full bg-[#0F62FE]" />
+      <div className="h-[1px] w-3/4 bg-[#0F62FE]/60" />
+    </div>
+
+    <div className="flex items-start justify-between">
+      <span className="font-mono font-black text-2xl tracking-[0.14em] text-[#0F62FE] leading-none">
+        IBM
+      </span>
+      <Code2 className="w-5 h-5 text-[#161616]/70" />
+    </div>
+
+    <div className="my-auto py-2">
+      <p className="font-mono text-[9.5px] uppercase tracking-[0.18em] text-[#525252] mb-1.5">
+        SkillsBuild Credential
+      </p>
+      <p className="font-sans font-bold text-[19px] text-[#161616] leading-tight mb-2">
+        {cert.title}
+      </p>
+      <p className="font-sans text-[11px] text-[#525252] mb-0.5">Awarded to</p>
+      <p className="font-sans font-semibold text-base text-[#0F62FE]">
+        {portfolioData.personal.fullName}
+      </p>
+    </div>
+
+    <div className="flex items-center justify-between pt-2 border-t border-[#E0E0E0]">
+      <span className="font-mono text-[9px] uppercase tracking-widest text-[#525252]">
+        Issued by IBM
+      </span>
+      <span className="inline-block w-14 h-[6px] bg-gradient-to-r from-[#0F62FE] to-[#002D9C]" />
+    </div>
+  </div>
+);
+
+const CiscoCert = ({ cert }: { cert: CertificateEntry }) => (
+  <div className="w-full h-full bg-[#F4FAFC] text-[#0B2B36] flex flex-col justify-between p-4 relative overflow-hidden border-[3px] border-[#049FD9]">
+    <div className="pointer-events-none absolute inset-[5px] border border-[#049FD9]/40" />
+
+    <div className="relative z-10 text-center pt-1">
+      <span className="font-mono font-black text-sm tracking-[0.26em] text-[#049FD9] block">
+        CISCO
+      </span>
+      <span className="font-sans text-[9.5px] uppercase tracking-[0.2em] text-[#0B2B36]/65 font-semibold">
+        Networking Academy
+      </span>
+    </div>
+
+    <div className="relative z-10 text-center my-auto px-2">
+      <p className="font-serif italic text-[11px] text-[#0B2B36]/70 mb-1">
+        Certificate of Course Completion
+      </p>
+      <p className="font-sans font-extrabold text-2xl text-[#062B3A] leading-tight mb-2">
+        {portfolioData.personal.fullName}
+      </p>
+      <div className="w-24 h-[2px] bg-[#049FD9] mx-auto mb-2" />
+      <p className="font-sans font-bold text-[15px] text-[#0369A1] leading-snug">
+        {cert.title}
+      </p>
+    </div>
+
+    <div className="relative z-10 flex items-center justify-between px-1 pb-1">
+      <span className="font-mono text-[8.5px] uppercase tracking-widest text-[#0B2B36]/65">
+        Verified Record
+      </span>
+      <span className="px-2.5 py-0.5 rounded-full bg-[#049FD9] text-white font-mono text-[8.5px] uppercase tracking-widest font-bold">
+        Completed
+      </span>
+    </div>
+  </div>
+);
+
+const HonorPlaque = ({ cert }: { cert: CertificateEntry }) => (
+  <div className="w-full h-full bg-gradient-to-br from-[#2B090E] via-[#1B070A] to-[#0E0405] text-[#F5F2ED] flex flex-col justify-between p-5 relative overflow-hidden border-2 border-[#C9A96A]">
+    <div className="pointer-events-none absolute inset-[6px] border border-[#C9A96A]/45" />
+    <div className="relative z-10 flex items-center justify-between">
+      <span className="font-mono text-[9px] uppercase tracking-[0.22em] text-[#D8BC7E] font-bold">
+        Recognition &amp; Honors
+      </span>
+      <Trophy className="w-5 h-5 text-[#D8BC7E]" />
+    </div>
+
+    <div className="relative z-10 text-center my-auto px-1">
+      <p className="font-script text-3xl text-[#F5F2ED] leading-none mb-1.5">
+        {portfolioData.personal.fullName}
+      </p>
+      <div className="w-28 h-[1px] bg-[#C9A96A]/70 mx-auto mb-2.5" />
+      <p className="font-display font-black text-2xl uppercase tracking-tight text-[#D8BC7E] leading-none mb-2.5">
+        {cert.title}
+      </p>
+      <p className="font-mono text-[9.5px] text-[#F5F2ED]/80 leading-relaxed">
+        Top Team · Amazon Hackathon 6.0 2025<br />
+        Top 10 Finalist · ProtoVision Ignite 2024<br />
+        Snapdragon AI Lab · 100+ DSA Solved
+      </p>
+    </div>
+
+    <div className="relative z-10 flex items-center justify-center pt-1">
+      <span className="font-mono text-[8.5px] uppercase tracking-[0.25em] text-[#C9A96A]/85">
+        Verified Milestones
+      </span>
+    </div>
+  </div>
+);
+
+const UniqueCertificateView = ({ cert }: { cert: CertificateEntry }) => {
+  switch (cert.id) {
+    case "aws-cp":
+      return (
+        <CameraPhotoFrame tilt="-1.2deg">
+          <AwsCloudCert cert={cert} />
+        </CameraPhotoFrame>
+      );
+    case "aws-ml-ai":
+      return (
+        <CameraPhotoFrame tilt="1.0deg">
+          <AwsMlCert cert={cert} />
+        </CameraPhotoFrame>
+      );
+    case "infosys-ml":
+      return (
+        <CameraPhotoFrame tilt="-0.8deg">
+          <InfosysCert cert={cert} />
+        </CameraPhotoFrame>
+      );
+    case "ibm-fullstack":
+      return (
+        <CameraPhotoFrame tilt="1.3deg">
+          <IbmCert cert={cert} />
+        </CameraPhotoFrame>
+      );
+    case "cisco-datascience":
+      return (
+        <CameraPhotoFrame tilt="-1.1deg">
+          <CiscoCert cert={cert} />
+        </CameraPhotoFrame>
+      );
+    default:
+      return (
+        <CameraPhotoFrame tilt="0.7deg">
+          <HonorPlaque cert={cert} />
+        </CameraPhotoFrame>
+      );
+  }
 };
 
 export const Certificates = () => {
@@ -168,7 +353,7 @@ export const Certificates = () => {
         <SectionHeader
           label="05. CREDENTIALS"
           title="CERTIFICATES"
-          caption="Click the book to open verified certifications"
+          caption="Click the book to open distinct issuer credentials"
           className="mb-6 pb-3"
         />
 
@@ -181,7 +366,7 @@ export const Certificates = () => {
           }}
         />
 
-        {/* Desktop 3D Leather-Bound Book */}
+        {/* Desktop 3D Book */}
         <div data-reveal="" style={{ "--i": 6 } as React.CSSProperties} className="hidden md:flex w-full justify-center">
           <div
             className="relative w-full max-w-[980px] h-[450px] lg:h-[480px] flex items-center justify-center"
@@ -266,7 +451,6 @@ export const Certificates = () => {
                   </div>
                 </div>
 
-                {/* Quick page jump dots */}
                 <div className="flex items-center justify-between pt-4 border-t border-[#141414]/10">
                   <span className="font-mono text-[10px] uppercase tracking-widest text-[#141414]/50">
                     Quick Jump
@@ -287,7 +471,7 @@ export const Certificates = () => {
                 </div>
               </div>
 
-              {/* Right open page: realistic framed certificate */}
+              {/* Right open page: unique camera-framed certificate per issuer */}
               <div
                 className="absolute top-0 right-0 w-1/2 h-full rounded-r-xl border border-[#C9A96A]/25 overflow-hidden"
                 style={{
@@ -299,9 +483,9 @@ export const Certificates = () => {
                 }}
               >
                 {isOpen && (
-                  <div className="w-full h-full p-5 lg:p-6 flex flex-col justify-between text-[#141414]">
+                  <div className="w-full h-full p-5 flex flex-col justify-between text-[#141414]">
                     <div className="flex-1 min-h-0">
-                      <RealisticCertificateCard cert={activeCert} />
+                      <UniqueCertificateView cert={activeCert} />
                     </div>
 
                     <div className="flex items-center justify-between pt-3 mt-1">
@@ -398,10 +582,12 @@ export const Certificates = () => {
           </div>
         </div>
 
-        {/* Mobile realistic certificate cards */}
-        <div className="md:hidden grid grid-cols-1 gap-4">
+        {/* Mobile unique certificate photo cards */}
+        <div className="md:hidden grid grid-cols-1 gap-5">
           {certs.map((cert) => (
-            <RealisticCertificateCard key={cert.id} cert={cert} compact />
+            <div key={cert.id} className="h-[290px]">
+              <UniqueCertificateView cert={cert} />
+            </div>
           ))}
         </div>
       </div>
