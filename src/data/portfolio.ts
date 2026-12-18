@@ -49,6 +49,7 @@ export interface CertificateEntry {
   description: string;
   covers: string[];
   accentLabel: string;
+  image?: string;
   date?: string;
   credentialId?: string;
   signatoryName?: string;
@@ -422,64 +423,19 @@ export const portfolioData = {
 
   certificates: [
     {
-      id: "aws-cp",
-      title: "AWS Cloud Practitioner Certification",
-      issuer: "Amazon Web Services (AWS)",
-      category: "CERTIFICATION",
-      accentLabel: "CERT 01 / 06",
+      id: "almabetter-agentic-ai",
+      title: "Agentic AI Engineering: Skills for the Next Era of Jobs",
+      issuer: "AlmaBetter · NSDC",
+      category: "CERTIFICATE",
+      accentLabel: "CERT 01 / 01",
+      image: "/assets/certificates/almabetter-agentic-ai.jpg",
+      date: "17/11/2026",
+      credentialId: "ABAI-2611-0044",
+      signatoryName: "Alok Anand",
+      signatoryTitle: "Director, AlmaBetter",
       description:
-        "AWS Cloud Practitioner Certification validating foundational cloud concepts, core AWS services, security, architecture, and pricing.",
-      covers: ["AWS", "Cloud", "Security"],
-    },
-    {
-      id: "aws-ml-ai",
-      title: "Fundamentals of Machine Learning and Artificial Intelligence",
-      issuer: "Amazon Web Services (AWS)",
-      category: "CERTIFICATION",
-      accentLabel: "CERT 02 / 06",
-      description:
-        "Verified certification covering the fundamentals of machine learning and artificial intelligence issued by AWS.",
-      covers: ["Machine Learning", "AI", "AWS"],
-    },
-    {
-      id: "infosys-ml",
-      title: "Machine Learning Certification",
-      issuer: "Infosys Springboard",
-      category: "CERTIFICATION",
-      accentLabel: "CERT 03 / 06",
-      description:
-        "Machine Learning certification completed through Infosys Springboard covering practical ML foundations and modeling.",
-      covers: ["Machine Learning", "Infosys Springboard"],
-    },
-    {
-      id: "ibm-fullstack",
-      title: "Full-Stack Web Development",
-      issuer: "IBM",
-      category: "CERTIFICATION",
-      accentLabel: "CERT 04 / 06",
-      description:
-        "Verified certification in Full-Stack Web Development issued by IBM, covering end-to-end modern web application engineering.",
-      covers: ["Full-Stack", "Web Development", "IBM"],
-    },
-    {
-      id: "cisco-datascience",
-      title: "Data Science Essentials with Python",
-      issuer: "Cisco Networking Academy",
-      category: "CERTIFICATION",
-      accentLabel: "CERT 05 / 06",
-      description:
-        "Verified certification in Data Science Essentials with Python issued by Cisco Networking Academy.",
-      covers: ["Data Science", "Python", "Cisco"],
-    },
-    {
-      id: "achievements-pack",
-      title: "Hackathons & DSA Achievements",
-      issuer: "Amazon · ProtoVision · Snapdragon",
-      category: "ACHIEVEMENT",
-      accentLabel: "HONOR 06 / 06",
-      description:
-        "Top Team – Amazon Hackathon 6.0 2025 · Top 10 Finalist – ProtoVision Ignite 2024 · Participant – Snapdragon AI Lab · Solved 100+ DSA problems on LeetCode, GeeksforGeeks, HackerRank, and CodeChef.",
-      covers: ["Amazon Hackathon", "ProtoVision", "Snapdragon AI Lab", "100+ DSA"],
+        "Awarded upon completion of a 2-hour immersive workshop featuring practical, hands-on AI activities conducted by AlmaBetter in association with NSDC (National Skill Development Corporation).",
+      covers: ["Agentic AI", "AlmaBetter", "NSDC", "Hands-On Workshop"],
     },
   ] as CertificateEntry[],
 
